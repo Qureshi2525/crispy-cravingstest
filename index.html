@@ -24,14 +24,49 @@
 .brand-gallery-caption span{display:block;margin-top:4px;color:#8d2024;font-size:12px;font-weight:700;letter-spacing:.5px}
 @media(max-width:760px){.brand-gallery{padding:30px 14px 40px}.brand-gallery-inner{padding:26px 14px 18px;border-radius:20px}.brand-gallery-grid{grid-template-columns:1fr;gap:16px}.brand-gallery-card a{min-height:180px}.brand-gallery-card img{max-height:480px}.brand-gallery-caption{font-size:16px}}
 
+
+/* Crispy Cravings poster menu gallery */
+.menu-note{color:var(--muted);text-align:center;margin:-12px 0 24px}
+.menu-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.menu-poster{margin:0;padding:12px;background:#fff;border:2px solid var(--gold);border-radius:18px;box-shadow:0 8px 22px #522a1018;overflow:hidden}
+.menu-poster a{display:block;border-radius:12px;overflow:hidden;background:#07143b}
+.menu-poster img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .25s ease}
+.menu-poster a:hover img{transform:scale(1.015)}
+.menu-poster figcaption{text-align:center;margin:12px 4px 2px;color:#10265a;font-size:14px;font-weight:900;letter-spacing:.35px}
+@media(max-width:760px){.menu-gallery{grid-template-columns:1fr;gap:16px}.menu-poster{padding:9px}}
+
 </style></head>
 <body>
 <header><div class="nav"><a class="brand" href="#top"><img class="brand-logo" src="images/crispy-cravings-logo.png" alt="Crispy Cravings logo"><span class="brand-copy">CRISPY CRAVINGS<small>PREMIUM FROZEN FOODS</small></span></a><nav class="navlinks"><a href="#products">Products</a><a href="#deals">Special Deals</a><a href="#reviews">Reviews</a><a href="#track">Track Order</a><button class="btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></nav></div></header>
 <main id="top"><div class="hero"><div class="hero-inner"><div><span class="eyebrow">HOMEMADE • PREMIUM FROZEN FOODS</span><h1>Good Food.<br>Happy Mood!</h1><p>Delicious homemade frozen snacks, prepared with care and made for your cravings. Choose your favourites and enjoy convenient ordering in Karachi.</p><a class="btn" href="#products">SHOP NOW →</a></div><div class="hero-card"><img src="images/Crispy Craving Kinetic Food Reveal.png" alt="Crispy Cravings frozen snacks" onerror="this.style.display='none'"><div class="hero-caption"><span><b>♨</b> Homemade taste</span><span class="caption-dot">•</span><span><b>✦</b> Freshly packed</span><span class="caption-dot">•</span><span><b>❄</b> Ready to cook</span></div></div></div></div>
 <div class="benefits"><div class="benefit"><b>🏠</b>Homemade Goodness</div><div class="benefit"><b>❄️</b>Premium Frozen Foods</div><div class="benefit"><b>🚚</b>Delivery in 1–2 Days</div></div>
+<section id="menu">
+  <div class="section-title">
+    <h2>Our Product Collection</h2>
+    <p>Explore the Crispy Cravings menu and updated prices</p>
+  </div>
+  <p class="menu-note">Browse our complete frozen-food collection. Tap either poster to view the full-size menu.</p>
+  <div class="menu-gallery">
+    <figure class="menu-poster">
+      <a href="images/Crispy Cravings General Brochure.png" target="_blank" rel="noopener" aria-label="Open full-size Crispy Cravings general brochure">
+        <img src="images/Crispy Cravings General Brochure.png" alt="Crispy Cravings General Brochure — product collection" loading="lazy">
+      </a>
+      <figcaption>CRISPY CRAVINGS — GENERAL BROCHURE</figcaption>
+    </figure>
+    <figure class="menu-poster">
+      <a href="images/Crispy_Cravings_Updated_Prices.png" target="_blank" rel="noopener" aria-label="Open full-size Crispy Cravings updated price list">
+        <img src="images/Crispy_Cravings_Updated_Prices.png" alt="Crispy Cravings updated product menu and prices" loading="lazy">
+      </a>
+      <figcaption>OUR PRODUCT COLLECTION — UPDATED PRICES</figcaption>
+    </figure>
+  </div>
+</section>
 <section id="products"><div class="section-title"><h2>Our Delicious Menu</h2><p>Fresh cravings, packed for you</p></div><div class="toolbar"><input id="search" type="search" placeholder="Search products..." oninput="renderProducts()"><div class="filters"><button class="filter active" onclick="setFilter('all',this)">All Items</button><button class="filter" onclick="setFilter('chicken',this)">Chicken</button><button class="filter" onclick="setFilter('beef',this)">Beef</button><button class="filter" onclick="setFilter('other',this)">Other</button></div></div><div class="grid" id="productGrid"></div></section>
 <section id="deals"><div class="section-title"><h2>Special Deals</h2><p>Family favourites and value bundles</p></div><div class="deal-grid" id="dealGrid"></div></section>
 <section id="track"><div class="section-title"><h2>Track Your Order</h2><p>Enter the order number shared with your confirmation</p></div><div class="box" style="max-width:650px;margin:auto"><form onsubmit="trackOrder(event)"><div class="field"><label>Order Number</label><input id="trackId" placeholder="e.g. CC-10025" required></div><button class="btn red" type="submit">TRACK ORDER</button></form><div id="trackResult" aria-live="polite"></div><p class="muted">Tracking becomes active after your order is recorded by the store.</p></div></section>
+
+
+
 
 <section class="brand-gallery" aria-label="Crispy Cravings brand gallery">
   <div class="brand-gallery-inner">
